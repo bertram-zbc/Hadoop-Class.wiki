@@ -216,3 +216,7 @@ hadoop的进程之间同信使用ssh方式，需要每次都要输入密码。�
    output是输出结果的文件，注意output文件夹是不能存在的，hadoop会自动创建。如果存在，可以使用`hadoop dfs -rmr output`删除。
 
 ####11. 运行结果
+
+* Hadoop Web作业状态查看作业运行状态：
+
+![](http://7xszpw.com2.z0.glb.clouddn.com/2016-04-14 23-27-58屏幕截图.png)
