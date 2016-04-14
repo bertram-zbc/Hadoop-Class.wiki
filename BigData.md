@@ -223,11 +223,11 @@ hadoop的进程之间同信使用ssh方式，需要每次都要输入密码。�
 
 * 查看实验输出
 
-   ！[](http://7xszpw.com2.z0.glb.clouddn.com/2016-04-14 23-27-35屏幕截图.png)
+   ![](http://7xszpw.com2.z0.glb.clouddn.com/2016-04-14 23-27-35屏幕截图.png)
 
 * 查看分词结果
 
    `hadoop dfs -cat output/*`
 
-   ！[](http://7xszpw.com2.z0.glb.clouddn.com/2016-04-14 23-55-56屏幕截图.png)
+   ![](http://7xszpw.com2.z0.glb.clouddn.com/2016-04-14 23-55-56屏幕截图.png)
 
