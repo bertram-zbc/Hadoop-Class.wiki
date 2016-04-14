@@ -13,11 +13,11 @@ Ubuntu 15.10, Java1.8.0_77, Hadoop-0.20.205
 
 为Hadoop创建一个专门的用户组，然后在该用户组下创建Hadoop用户
 
-`group add hadoop-user`
+`groupadd hadoop-user`
 
-`useradd -g hadoop_user -d /home/hadoop hadoop`
+`useradd -g hadoop-user -d /home/hadoop hadoop`
 
-`hadoop [给用户hadoop设置口令]`
+`passwd hadoop [给用户hadoop设置口令]`
 
 ####2. 下载安装JDK
 将JDK安装在`root/usr/java`目录下
@@ -219,4 +219,15 @@ hadoop的进程之间同信使用ssh方式，需要每次都要输入密码。�
 
 * Hadoop Web作业状态查看作业运行状态：
 
-![](http://7xszpw.com2.z0.glb.clouddn.com/2016-04-14 23-27-58屏幕截图.png)
+   ![](http://7xszpw.com2.z0.glb.clouddn.com/2016-04-14 23-27-58屏幕截图.png)
+
+* 查看实验输出
+
+   ！[](http://7xszpw.com2.z0.glb.clouddn.com/2016-04-14 23-27-35屏幕截图.png)
+
+* 查看分词结果
+
+   `hadoop dfs -cat output/*`
+
+   ！[](http://7xszpw.com2.z0.glb.clouddn.com/2016-04-14 23-55-56屏幕截图.png)
+
