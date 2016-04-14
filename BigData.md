@@ -191,11 +191,15 @@ hadoop的进程之间同信使用ssh方式，需要每次都要输入密码。�
 
    `stop-all.sh`
 
-####10. 运行测试
+####10. 运行
 
 * 在Linux文件系统下（如～/test）创建三个文本数据文件
 
-   > test1.txt, test2.txt, test3.txt
+   > test1.txt（下载地址：http://www.chinadaily.com.cn/china/2016-04/14/content_24553017.htm）
+
+   > test2.txt（下载地址：http://www.chinadaily.com.cn/business/2016-04/14/content_24539854.htm） 
+
+   > test3.txt（下载地址：http://www.chinadaily.com.cn/culture/2016-04/14/content_24539022.htm） 
 
 * 在HDFS中创建input文件夹
 
@@ -203,7 +207,7 @@ hadoop的进程之间同信使用ssh方式，需要每次都要输入密码。�
 
 * 将文件复制到HDFS文件系统中
 
-   `hadoop hadfs -copyFromLocal ~/test/* input`
+   `hadoop dfs -copyFromLocal ~/test/* input`
 
 * 进入hadoop工程目录并运行
 
@@ -211,6 +215,4 @@ hadoop的进程之间同信使用ssh方式，需要每次都要输入密码。�
 
    output是输出结果的文件，注意output文件夹是不能存在的，hadoop会自动创建。如果存在，可以使用`hadoop dfs -rmr output`删除。
 
-* 查看结果
-
-   `hadoop dfs -cat output/*`
+####11. 运行结果
