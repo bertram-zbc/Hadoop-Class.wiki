@@ -12,6 +12,7 @@ java.lang.ClassCastException: org.apache.hadoop.io.LongWritable cannot be cast t
         at org.apache.hadoop.mapred.MapTask.runNewMapper(MapTask.java:764)
         at org.apache.hadoop.mapred.MapTask.run(MapTask.java:370)
         at org.apache.hadoop.mapred.LocalJobRunner$Job.run(LocalJobRunner.java:212)
+
 貌似是在重写map函数的时候将key的类型直接定义为Text就会报错，（但是讲义上就是这么写的啊Orz）。
 
 然后我把key的类型改成Object了。
