@@ -15,4 +15,10 @@ java.lang.ClassCastException: org.apache.hadoop.io.LongWritable cannot be cast t
 
 貌似是在重写map函数的时候将key的类型直接定义为Text就会报错，（但是讲义上就是这么写的啊Orz）。
 
+3. key的作用
+
+key用来记录每个单词的偏移，方便区分在文档中不同位置出现同一个词。但是有一个问题需要注意，就是map是默认调用LineRecordReader方法以行为单位读取的，所以当一行中出现两个相同的单词时，对应的value是相同的。
+
 然后我把key的类型改成Object了。
+
+###还需要了解下mapper和reducer的参数`Mapper<Object,Text,Text,IntWritable>`貌似和输出格式有关
