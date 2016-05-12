@@ -28,3 +28,11 @@ Exception in thread "main" java.lang.RuntimeException: Hive metastore database i
 在第一次运行前，输入
 
 `schematool -initSchema -dbType derby`
+
+如果已经运行且报错
+
+`mv metastore_db metastore_db.tmp`
+
+`schematool -initSchema -dbType derby`
+
+重新运行
