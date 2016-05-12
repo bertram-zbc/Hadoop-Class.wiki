@@ -92,3 +92,7 @@ HBase删除表必须先把表下线，才能删除
 
 `> list`
 
+* HBase编程API接口
+
+* HBase编程实例：文本倒排索引的HBase储存
+
