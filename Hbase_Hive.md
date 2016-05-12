@@ -38,3 +38,42 @@ Exception in thread "main" java.lang.RuntimeException: Hive metastore database i
 `$ schematool -initSchema -dbType derby`
 
 重新运行
+
+* HBase Shell使用
+
+启动hadoop和hbase
+
+`$ start-all.sh`
+
+`$ start-hbase.sh`
+
+进入hbase 的命令行Shell
+
+`$ hbase shell`
+
+1. 创建表
+
+`> create 'test','cf'`
+
+创建一个名为test的表，有一个列族cf。
+
+2. 插入数据
+
+`> put 'test','row1','cf:a','value1'`
+
+`> put 'test','row2','cf:b','value2'`
+
+`> put 'test','row3','cf:c','value3'`
+
+`> put 'test','row1','cf:c','value4'`
+
+3. 读出数据
+
+`> scan 'test'`
+
+ROW                   COLUMN+CELL                                               
+ row1                 column=cf:a, timestamp=1463039296930, value=value1        
+ row1                 column=cf:c, timestamp=1463039336324, value=value4        
+ row2                 column=cf:b, timestamp=1463039318366, value=value2        
+ row3                 column=cf:c, timestamp=1463039328998, value=value3        
+3 row(s) in 0.1080 seconds
