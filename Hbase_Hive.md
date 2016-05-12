@@ -165,5 +165,6 @@ public class HbaseTest {
         }
     }
 
+
 * HBase编程实例：文本倒排索引的HBase储存
 
