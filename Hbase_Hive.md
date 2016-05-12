@@ -94,5 +94,76 @@ HBase删除表必须先把表下线，才能删除
 
 * HBase编程API接口
 
+HBase类
+
+
+package test;
+
+import org.apache.hadoop.conf.Configuration;
+
+import org.apache.hadoop.hbase.HBaseConfiguration;
+
+import org.apache.hadoop.hbase.HColumnDescriptor;
+import org.apache.hadoop.hbase.HTableDescriptor;
+import org.apache.hadoop.hbase.TableName;
+import org.apache.hadoop.hbase.client.*;
+import org.apache.hadoop.hbase.util.Bytes;
+
+import java.io.IOException;
+
+/**
+ * @author Bertram 
+ *
+ */
+public class HbaseTest {
+    //HBase的配置设置
+    private static Configuration config = null;
+    private static Connection connection = null;
+    static {
+        config = HBaseConfiguration.create();
+        try {
+            connection = ConnectionFactory.createConnection(config);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        config.set("hbase.zookeeper.quorum", "127.0.0.1");
+        config.set("hbase.zookeeper.property.clientPort", "2181");
+    }
+    //一系列操作.....
+}
+
+创建表
+
+
+    //创建表操作
+
+    public void createTable() {
+
+        Admin admin = null;
+
+        try {
+            admin = connection.getAdmin();
+
+            String tableName = "test";
+
+            if (!admin.isTableAvailable(TableName.valueOf(tableName))) {
+                HTableDescriptor hbaseTable = new HTableDescriptor(TableName.valueOf(tableName));
+                hbaseTable.addFamily(new HColumnDescriptor("family1"));
+                hbaseTable.addFamily(new HColumnDescriptor("family2"));
+                admin.createTable(hbaseTable);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (admin != null) {
+                    admin.close();
+                }
+            } catch (Exception e2) {
+                e2.printStackTrace();
+            }
+        }
+    }
+
 * HBase编程实例：文本倒排索引的HBase储存
 
