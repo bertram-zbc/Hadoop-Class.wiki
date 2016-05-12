@@ -77,3 +77,18 @@ ROW                   COLUMN+CELL
  row2                 column=cf:b, timestamp=1463039318366, value=value2        
  row3                 column=cf:c, timestamp=1463039328998, value=value3        
 3 row(s) in 0.1080 seconds
+
+4. 删除表
+
+HBase删除表必须先把表下线，才能删除
+
+`> disable 'test'`
+
+删除表
+
+`> drop 'test'`
+
+使用list可以查看HBase中的所有表，可以发现test已经被删除
+
+`> list`
+
