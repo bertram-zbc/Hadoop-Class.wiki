@@ -1,8 +1,8 @@
-###Hbase&Hive安装使用
+###Hbase&Hive配置
 
-* Hbase安装
+* Hbase配置
 
-* Hive安装
+* Hive配置
 
 从Hive官网下载最新版本Hive2.0，因为Hadoop安装的是2.7的版本。注意版本支持的问题，具体参考下载页。
 
