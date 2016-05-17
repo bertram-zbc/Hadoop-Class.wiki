@@ -47,5 +47,15 @@
       </property>
    </configuration>
    ```
+3. 格式化节点
+
+   `hdfs namenode -format`
+
+4. 启动hadoop
+
+   `start-dfs.sh`
+
+   当出现下面6个进程，表示配置成功
+
 
    
