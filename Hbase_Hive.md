@@ -1,8 +1,8 @@
-###Hbase&Hive配置
+##Hbase&Hive配置
 
-* Hbase配置
+###1. Hbase配置
 
-* Hive配置
+###2. Hive配置
 
 从Hive官网下载最新版本Hive2.0，因为Hadoop安装的是2.7的版本。注意版本支持的问题，具体参考下载页。
 
@@ -39,7 +39,7 @@ Exception in thread "main" java.lang.RuntimeException: Hive metastore database i
 
 重新运行
 
-* HBase Shell使用
+###3. HBase Shell使用
 
 启动hadoop和hbase
 
@@ -166,5 +166,8 @@ public class HbaseTest {
     }
 
 
-* HBase编程实例：文本倒排索引的HBase储存
+###4. HBase编程实例：文本倒排索引的HBase储存
+
+
+###5. Hive使用
 
