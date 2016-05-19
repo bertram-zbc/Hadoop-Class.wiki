@@ -39,6 +39,8 @@ Exception in thread "main" java.lang.RuntimeException: Hive metastore database i
 
 重新运行
 
+`$ hive`
+
 ###3. HBase Shell使用
 
 启动hadoop和hbase
@@ -175,4 +177,11 @@ public class HbaseTest {
 
 将导出的文件`AllResult.txt`导入Hive
 
+```
+hive> create table Wuxia(word string,count double) row format delimited fields terminated by '\t' stored as textfile;
 
+hive> load data local inpath '/home/hadoop/桌面/AllResult.txt' into table Wuxia;
+```
+利用Sql语句可以进行查询等操作
+
+`hive> select * from Wuxia where count > 300`
