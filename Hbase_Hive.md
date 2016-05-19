@@ -171,3 +171,8 @@ public class HbaseTest {
 
 ###5. Hive使用
 
+实现`ExportHBase`，将上述在habse中的表‘Wuxia’导出，具体可参考`HBase&Hive/export/ExportHBase.java`，具体就是扫描Hbase并写入文件。
+
+将导出的文件`AllResult.txt`导入Hive
+
+
