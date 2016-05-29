@@ -2,7 +2,7 @@
 
 以下图为例：
 
-![有向图](http://7xszpw.com1.z0.glb.clouddn.com/10.png =100×)
+![有向图](http://7xszpw.com1.z0.glb.clouddn.com/10.png)
 
 文件数据格式如下：
 
@@ -20,9 +20,11 @@
 
 
 
-1. 第一个MapReduce用于从文件读取两两点之间的边并处理掉重复边。
+###1.将有向边转换为无向边
+ 
+   第一个MapReduce用于从文件读取两两点之间的边并处理掉重复边。
 
-   Map：从文件读取一行数据，即两点的序号，key选择其中较小的，value选择其中较大的。
+#####   Map：从文件读取一行数据，即两点的序号，key选择其中较小的，value选择其中较大的。
 
    ```
     /**
@@ -49,7 +51,24 @@
         }
     }
    ```
+#####   Reduce:将重复的边删除，如上图，`边1->2`和`边2->1`经过Map得到的`<key-value>`都是`<1,2>`，出现重复，所以写入文件只写入一次。
+   ```
+    public static class GetEdgeReducer extends Reducer<Text,Text,Text,Text>{
+        Text outvalue = new Text("");
+        public void reduce(Text key, Iterable<Text> values, Context context) throws IOException, InterruptedException {
+            context.write(key,outvalue);
+        }
+    }
+   ```
+   下图是第一次MapReduce得到的结果，其中`pagerank/output/temp1`是输出文件在当前HDFS文件系统的位置。
+   
+   ![中间文件一](http://7xszpw.com1.z0.glb.clouddn.com/2016-05-30 01-38-16屏幕截图.png)
+   
+   我们可以看出，这一步是将有向图转换为无向图：
 
+   ![无向图](http://7xszpw.com1.z0.glb.clouddn.com/10.1.png)
+
+   
 
 第二个mapreduce报错
 
