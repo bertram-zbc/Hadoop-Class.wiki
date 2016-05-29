@@ -123,6 +123,96 @@
    ![中间文件二](http://7xszpw.com1.z0.glb.clouddn.com/2016-05-30 01-38-42屏幕截图.png)
 
 ###3. 计数   
+   
+   由第二个MapReduce我们得到了每个顶点相邻的顶点集合，以第一行为例，我们现在知道`1   2,3`，说明1到2、1到3均有边，如果要构成三角形，只需要知道2到3之间有没有边就行了。而2和3之间是否有边可以从2的邻接表中得到。
+
+#####   Map：key取第一个顶点序号，value分两种情况，一是顶点的整个邻接表，二是要判断到某顶点是否有边的顶点序号。
+
+   以`2   3,4,5`为例：
+   
+   * key=2，value=tag:3,4,5  &nbsp&nbsp_//前面的"tag:"作为标志用于和下面的情况做区分_
+   * key=3，value=4   &nbsp&nbsp_//后面顶点按许两两组合_
+   * key=3，value=5
+   * key=4，value=5
+
+#####   这样Map的目的就是将key中已经有的边与要判断的边Map到一起。
+
+   ```
+    /**
+     * Mapper类
+     * 提取出每条需要检测的边和已知的边
+     */
+    public static class CountNumMapper extends Mapper<LongWritable,Text,Text,Text>{
+        Text outkey = new Text();
+        Text outValue = new Text();
+
+        public void map(LongWritable key, Text value, Context context) throws IOException, InterruptedException {
+            String[] line = value.toString().split("\t");
+            outkey.set(line[0]);
+            outValue.set("tag:"+line[1]);//设置一个标记用于区分
+            context.write(outkey,outValue);
+            //System.out.println("!!!!!!!!!!!!!!!!!!!!!!!!"+line[1]);
+            if (line[1].contains(",")){
+                String[] str=line[1].split(",");
+                //System.out.println(str.length);
+                for (int i=0;i<str.length-1;i++){
+                    for (int j=i+1;j<str.length;j++){
+                        //System.out.println("!!!!!!!!!!!!!!!!!!!!!!!"+i+"\t"+j+"\t"+str[i]+"\t"+str[j]);
+                        outkey.set(str[i]);
+                        outValue.set(str[j]);
+                        context.write(outkey,outValue);
+                    }
+                }
+            }
+        }
+    }
+   ```
+
+##### Reduce：根据Map的结果计数
+
+   以key=2为例，value中包括：
+
+   * tag:3,4,5
+   * 3   _//由顶点1的Map得到_
+
+   也就是说，在Reduce中，我们知道了顶点2能到的点有3、4、5，而我们需要知道2到3是否有边存在，如果存在说明有一个三角形存在，计数加一。
+
+   ```
+    public static class CountNumReducer extends Reducer<Text,Text,IntWritable,Text>{
+
+        int num;
+
+        Text outValue = new Text("");
+        public void reduce(Text key, Iterable<Text> values, Context context) throws IOException, InterruptedException {
+            HashMap<String,Boolean> map = new HashMap<String,Boolean>();
+            ArrayList<String>list = new ArrayList<String>();
+            for (Text val:values){
+                String tmp = val.toString();
+                if (tmp.startsWith("tag:")){
+                    tmp=tmp.substring(4);
+                    String[] array = tmp.split(",");
+                    for (int i=0;i<array.length;i++){
+                        map.put(array[i],true);
+
+                    }
+                } else{
+                    list.add(tmp);
+                }
+            }
+            for (int i=0;i<list.size();i++){
+                if (map.containsKey(list.get(i))){
+                    num++;
+                }
+            }
+        }
+
+        public void cleanup( Reducer<Text, Text, IntWritable, Text>.Context context) throws IOException, InterruptedException {
+            IntWritable key = new IntWritable();
+            key.set(num);
+            context.write(key,outValue);
+        }
+    }
+   ```
 
 第二个mapreduce报错
 
