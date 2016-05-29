@@ -130,8 +130,8 @@
 
    以`2   3,4,5`为例：
    
-   * key=2，value=tag:3,4,5  &nbsp&nbsp_//前面的"tag:"作为标志用于和下面的情况做区分_
-   * key=3，value=4   &nbsp&nbsp_//后面顶点按许两两组合_
+   * key=2，value=tag:3,4,5_//前面的"tag:"作为标志用于和下面的情况做区分_
+   * key=3，value=4_//后面顶点按许两两组合_
    * key=3，value=5
    * key=4，value=5
 
@@ -168,14 +168,14 @@
     }
    ```
 
-##### Reduce：根据Map的结果计数
+#####   Reduce：根据Map的结果计数
 
    以key=2为例，value中包括：
 
    * tag:3,4,5
-   * 3   _//由顶点1的Map得到_
+   * 3 //由顶点1的Map得到
 
-   也就是说，在Reduce中，我们知道了顶点2能到的点有3、4、5，而我们需要知道2到3是否有边存在，如果存在说明有一个三角形存在，计数加一。
+也就是说，在Reduce中，我们知道了顶点2能到的点有3、4、5，而我们需要知道2到3是否有边存在，如果存在说明有一个三角形存在，计数加一。
 
    ```
     public static class CountNumReducer extends Reducer<Text,Text,IntWritable,Text>{
@@ -213,6 +213,10 @@
         }
     }
    ```
+
+   最终得到的三角形个数数据如下：
+   
+   ![最终结果](http://7xszpw.com1.z0.glb.clouddn.com/10.1.png)
 
 第二个mapreduce报错
 
