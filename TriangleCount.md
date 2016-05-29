@@ -51,7 +51,7 @@
         }
     }
    ```
-#####   Reduce:将重复的边删除，如上图，`边1->2`和`边2->1`经过Map得到的`<key-value>`都是`<1,2>`，出现重复，所以写入文件只写入一次。
+#####   Reduce：将重复的边删除，如上图，`边1->2`和`边2->1`经过Map得到的`<key-value>`都是`<1,2>`，出现重复，所以写入文件只写入一次。
    ```
     public static class GetEdgeReducer extends Reducer<Text,Text,Text,Text>{
         Text outvalue = new Text("");
@@ -64,11 +64,65 @@
    
    ![中间文件一](http://7xszpw.com1.z0.glb.clouddn.com/2016-05-30 01-38-16屏幕截图.png)
    
-   我们可以看出，这一步是将有向图转换为无向图：
+   我们可以看出，这一步其实是将有向图转换为无向图：
 
    ![无向图](http://7xszpw.com1.z0.glb.clouddn.com/10.1.png)
 
+###2. 生成邻接表
+
+   第二个MapReduce用于生成类似邻接表的结构，便于下一步的计数。
+
+#####   Map： 由于第一步的MapReduce已经使得点序号较小的值排在前面，这里Map操作只需要直接将key取第一个点的序号，value取第二个点的序号。这里需要注意些小问题，后面会详细说明。
+
+   ```
+    /**
+     * Mapper类，将边的两点分开，小的值作为key，大的值作为value
+     */
+    public static class GraphBuilderMapper extends Mapper<LongWritable,Text,Text,Text> {
+
+        Text outKey = new Text();
+        Text outValue = new Text();
+        public void map(LongWritable key, Text value, Context context) throws IOException, InterruptedException {
+
+            //获取两个点的序号，注意每行最后有一个"\t"
+            String temp = value.toString().split("\t")[0];
+            String pointId[]=temp.split(" ");
+            outKey.set(pointId[0]);
+            outValue.set(pointId[1]);
+            context.write(outKey,outValue);
+        }
+    }
+   ```
+#####   Reduce：Reduce操作只需要将Map得到的key相同对应的value按递增序合并到一起，这里用到了Java的TreeSet数据结构用于快速实现排序。
+   ```
+    public static class GraphBuilderReducer extends Reducer<Text,Text,Text,Text>{
+
+        Text outValue = new Text();
+        public void reduce(Text key, Iterable<Text> values, Context context) throws IOException, InterruptedException {
+            //使用treeSet排序
+            TreeSet<Integer> treeSet = new TreeSet<Integer>();
+            for (Text val:values){
+                int des = Integer.parseInt(val.toString());
+                treeSet.add(des);
+            }
+
+            String out = "";
+            Iterator<Integer> it = treeSet.iterator();
+            for(;it.hasNext();){
+                out=out+it.next()+",";
+            }
+            //去掉最后的","
+            out=out.substring(0,out.length()-1);
+            outValue.set(out);
+            context.write(key,outValue);
+        }
+    }
+   ```
+   下图是第二次MapReduce得到的结果：
    
+   ![中间文件二](http://7xszpw.com1.z0.glb.clouddn.com/2016-05-30 01-38-42屏幕截图.png)
+
+###3. 计数   
 
 第二个mapreduce报错
 
