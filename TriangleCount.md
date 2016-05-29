@@ -1,5 +1,5 @@
 ##TriangleCount实验
-![有向图](http://7xszpw.com1.z0.glb.clouddn.com/10.png=100×100)
+![有向图](http://7xszpw.com1.z0.glb.clouddn.com/10.png =100×100)
 
 
 1. 第一个MapReduce用于从文件读取两两点之间的边并处理掉重复边。
