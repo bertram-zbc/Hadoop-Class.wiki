@@ -1,7 +1,34 @@
 ##TriangleCount实验
+![有向图](http://7xszpw.com1.z0.glb.clouddn.com/10.png)
+1. 第一个MapReduce用于从文件读取两两点之间的边并处理掉重复边。
 
-1. 第一个MapReduce用于从文件读取两两点之间的边并处理掉重复边
+   Map：从文件读取一行数据，即两点的序号，key选择其中较小的，value选择其中较大的。
 
+   ```
+    /**
+     * Mapper类实现，用于获取每条边
+     */
+    public static class GetEdgeMapper extends Mapper<LongWritable,Text,Text,Text>{
+
+        Text outkey = new Text();
+        Text outValue = new Text("");
+        public void map(LongWritable key, Text value, Context context) throws IOException, InterruptedException {
+            String []pointId = value.toString().split(" ");//获取两个点的序号
+            int Id1 = Integer.parseInt(pointId[0]);//将字符串转为Int
+            int Id2 = Integer.parseInt(pointId[1]);
+            String edge=null;
+            if(Id1 < Id2){//取其中较小的作为key
+                edge=Id1+" "+Id2;
+                outkey.set(edge);
+                context.write(outkey,outValue);
+            }else if(Id1 > Id2){
+                edge=Id2+" "+Id1;
+                outkey.set(edge);
+                context.write(outkey,outValue);
+            }
+        }
+    }
+   ```
 
 
 第二个mapreduce报错
