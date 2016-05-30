@@ -282,3 +282,5 @@ Caused by: java.lang.NumberFormatException: For input string: "26	"
 ###附加二
 
 Google+超大数据集，这里会面临一个问题，就是点太多，点的序号超出longwritable所能表示的范围，所以这里需要做些修改，把顶点的序号统一用字符串表示，大小比较也直接用字符串比较。
+
+具体过程见代码，这里不详细介绍。
