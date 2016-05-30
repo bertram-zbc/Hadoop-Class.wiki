@@ -24,7 +24,7 @@
  
    第一个MapReduce用于从文件读取两两点之间的边并处理掉重复边。
 
-#####   Map：从文件读取一行数据，即两点的序号，key选择其中较小的，value选择其中较大的。
+#####   Map：从文件读取一行数据，即两点的序号，key选择其中较小的在前，value直接赋值""。
 
    ```
     /**
@@ -39,7 +39,7 @@
             int Id1 = Integer.parseInt(pointId[0]);//将字符串转为Int
             int Id2 = Integer.parseInt(pointId[1]);
             String edge=null;
-            if(Id1 < Id2){//取其中较小的作为key
+            if(Id1 < Id2){//取其中较小的在前作为key
                 edge=Id1+" "+Id2;
                 outkey.set(edge);
                 context.write(outkey,outValue);
@@ -51,7 +51,7 @@
         }
     }
    ```
-#####   Reduce：将重复的边删除，如上图，`边1->2`和`边2->1`经过Map得到的`<key-value>`都是`<1,2>`，出现重复，所以写入文件只写入一次。
+#####   Reduce：将重复的边删除，如上图，`边1->2`和`边2->1`经过Map得到的`<key-value>`都是`<1 2,>`，出现重复，所以写入文件只写入一次。
    ```
     public static class GetEdgeReducer extends Reducer<Text,Text,Text,Text>{
         Text outvalue = new Text("");
@@ -221,6 +221,8 @@ _//由顶点1的Map得到_
    
    ![最终结果](http://7xszpw.com1.z0.glb.clouddn.com/2016-05-30 01-36-57屏幕截图.png)
 
+###问题与解决
+
 第二个mapreduce报错
 
 ```
@@ -248,3 +250,35 @@ Caused by: java.lang.NumberFormatException: For input string: "26	"
 16/05/29 22:31:06 INFO mapreduce.Job: Counters: 35
 ```
 原因：reduce写入文件时会在key和value之间自动加入`\t`，第一个value设置为`""`，但是最后还是有"\t"，由于这个的存在导致了String转Int时报错。
+
+
+###附加一
+
+上面的实验中，从有向边到无向边的转换逻辑为
+
+`IF(A->B)OR(B->A)THEN A-B`
+
+现在将逻辑替换为
+
+`IF(A->B)AND(B->A)THEN A-B`
+
+我们可以看到，上述的边转换过程就是在第一个MapReduce中实现的，只要存在`1->2`或者`2->1`，都会被Map为<1 2,>的形式，而上面的Reduce是只要存在<key-value>就记录，这样就实现或的操作。要实现与操作，我们需要做稍微的修改，必须`A->B`和`B->A`同时存在，则Reduce得到的values的大小必须为2，所以我们在Reduce中加入判断即可：
+
+```
+    public static class GetEdgeReducer extends Reducer<Text,Text,Text,Text>{
+        Text outvalue = new Text("");
+        public void reduce(Text key, Iterable<Text> values, Context context) throws IOException, InterruptedException {
+            int num=0;
+            for (Text val:values){
+                num++;
+            }
+            if(num==2){
+                context.write(key,outvalue);
+            }
+        }
+    }
+```
+
+###附加二
+
+Google+超大数据集，这里会面临一个问题，就是点太多，点的序号超出longwritable所能表示的范围，所以这里需要做些修改，把顶点的序号统一用字符串表示，大小比较也直接用字符串比较。
