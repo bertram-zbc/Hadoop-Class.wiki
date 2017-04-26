@@ -1,13 +1,13 @@
-##Hadoop安装配置实验
+## Hadoop安装配置实验
 
-###实验环境
+### 实验环境
 Ubuntu 15.10, Java1.8.0_77, Hadoop-0.20.205
 
-###实验目的
+### 实验目的
 搭建Hadoop伪分布集群环境，掌握Hadoop集群的基本使用方法并运行WordCount词频统计。
 
-###实验步骤
-####1. 创建用户
+### 实验步骤
+#### 1. 创建用户
 
 为Hadoop创建一个专门的用户组，然后在该用户组下创建Hadoop用户
 
@@ -17,12 +17,12 @@ Ubuntu 15.10, Java1.8.0_77, Hadoop-0.20.205
 
 `passwd hadoop [给用户hadoop设置口令]`
 
-####2. 下载安装JDK
+#### 2. 下载安装JDK
 将JDK安装在`root/usr/java`目录下
 
 JDK：http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html
 
-####3. 下载安装Hadoop
+#### 3. 下载安装Hadoop
 
 为确保本机Hadoop环境与服务器集群Hadoop环境版本相同，这里选择安装Hadoop-0.20.205。
 Hadoop的所有官方发布版，点击[下载](https://archive.apache.org/dist/hadoop/core/)。
@@ -37,7 +37,7 @@ Hadoop-0.20.205：https://archive.apache.org/dist/hadoop/core/hadoop-0.20.205.0/
    `tar -zxvf hadoop-0.20.205.0.tar.gz`
 
 
-####4. 免密码SSH访问配置
+#### 4. 免密码SSH访问配置
 
 hadoop的进程之间同信使用ssh方式，需要每次都要输入密码。为了实现自动化操作，需要配置ssh免密码登陆方式。方式是创建一个认证文件,然后用public key实现免密码的登录连接。过程如下:
 
@@ -53,7 +53,7 @@ hadoop的进程之间同信使用ssh方式，需要每次都要输入密码。�
 
    `ssh localhost`
 
-####5. 配置环境变量
+#### 5. 配置环境变量
 
 * 编辑～/.bashrc文件
 
@@ -75,7 +75,7 @@ hadoop的进程之间同信使用ssh方式，需要每次都要输入密码。�
 
    注意在更改完成后需要输入命令`source ~/.bashrc`使设置生效。
 
-####6. 修改Hadoop配置文件
+#### 6. 修改Hadoop配置文件
 
 * 在conf/hadoop-env.sh文件中增加：
  
@@ -154,14 +154,14 @@ hadoop的进程之间同信使用ssh方式，需要每次都要输入密码。�
    mapred.job.tracker - JobTracker的主机（或者IP）和端口。
 
 
-####7. 格式化namenode
+#### 7. 格式化namenode
 
 `hadoop namenode -format`
 
 当出现"......has been successfully format"说明格式化成功。
 
 
-####8. 启动HDFS和MapReduce
+#### 8. 启动HDFS和MapReduce
 
 * 执行以下命令启动：
 
@@ -185,11 +185,11 @@ hadoop的进程之间同信使用ssh方式，需要每次都要输入密码。�
 
    >2380 DataNode
 
-####9. 停止HDFS和MapReduce
+#### 9. 停止HDFS和MapReduce
 
    `stop-all.sh`
 
-####10. 运行
+#### 10. 运行
 
 * 在Linux文件系统下（如～/test）创建三个文本数据文件
 
@@ -213,7 +213,7 @@ hadoop的进程之间同信使用ssh方式，需要每次都要输入密码。�
 
    output是输出结果的文件，注意output文件夹是不能存在的，hadoop会自动创建。如果存在，可以使用`hadoop dfs -rmr output`删除。
 
-####11. 运行结果
+#### 11. 运行结果
 
 * Hadoop Web作业状态查看作业运行状态：
 
@@ -229,7 +229,7 @@ hadoop的进程之间同信使用ssh方式，需要每次都要输入密码。�
 
    ![](http://7xszpw.com2.z0.glb.clouddn.com/2016-04-14 23-55-56屏幕截图.png)
 
-####11. 实验体会
+#### 12. 实验体会
 
 总的来说，配置环境这种事主要就是细心吧，难度到不是很大，但容易遇到些奇怪的问题。我碰到的问题大概有ssh配置时命令打错导致没有生成公私钥，还有就是没有source环境配置文件导致后来出了些奇怪的问题。
 
