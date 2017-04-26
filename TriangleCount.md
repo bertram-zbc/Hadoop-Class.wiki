@@ -1,4 +1,4 @@
-##TriangleCount实验
+## TriangleCount实验
 
 以下图为例：
 
@@ -20,7 +20,7 @@
 
 
 
-###1.将有向边转换为无向边
+### 1.将有向边转换为无向边
  
    第一个MapReduce用于从文件读取两两点之间的边并处理掉重复边。
 
@@ -68,7 +68,7 @@
 
    ![无向图](http://7xszpw.com1.z0.glb.clouddn.com/10.1.png)
 
-###2. 生成邻接表
+### 2. 生成邻接表
 
    第二个MapReduce用于生成类似邻接表的结构，便于下一步的计数。
 
@@ -122,7 +122,7 @@
    
    ![中间文件二](http://7xszpw.com1.z0.glb.clouddn.com/2016-05-30 01-38-42屏幕截图.png)
 
-###3. 计数   
+### 3. 计数   
    
    由第二个MapReduce我们得到了每个顶点相邻的顶点集合，以第一行为例，我们现在知道`1   2,3`，说明1到2、1到3均有边，如果要构成三角形，只需要知道2到3之间有没有边就行了。而2和3之间是否有边可以从2的邻接表中得到。
 
@@ -221,7 +221,7 @@ _//由顶点1的Map得到_
    
    ![最终结果](http://7xszpw.com1.z0.glb.clouddn.com/2016-05-30 01-36-57屏幕截图.png)
 
-###问题与解决
+### 问题与解决
 
 第二个mapreduce报错
 
@@ -252,7 +252,7 @@ Caused by: java.lang.NumberFormatException: For input string: "26	"
 原因：reduce写入文件时会在key和value之间自动加入`\t`，第一个value设置为`""`，但是最后还是有"\t"，由于这个的存在导致了String转Int时报错。
 
 
-###附加一
+### 附加一
 
 上面的实验中，从有向边到无向边的转换逻辑为
 
@@ -279,7 +279,7 @@ Caused by: java.lang.NumberFormatException: For input string: "26	"
     }
 ```
 
-###附加二
+### 附加二
 
 Google+超大数据集，这里会面临一个问题，就是点太多，点的序号超出longwritable所能表示的范围，所以这里需要做些修改，把顶点的序号统一用字符串表示，大小比较也直接用字符串比较。
 
