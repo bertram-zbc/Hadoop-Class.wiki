@@ -62,7 +62,7 @@
    ```
    下图是第一次MapReduce得到的结果，其中`pagerank/output/temp1`是输出文件在当前HDFS文件系统的位置。
    
-   ![中间文件一](http://7xszpw.com1.z0.glb.clouddn.com/2016-05-30 01-38-16屏幕截图.png)
+   ![中间文件一](http://7xszpw.com1.z0.glb.clouddn.com/2016-05-30%2001-38-16.png)
    
    我们可以看出，这一步其实是将有向图转换为无向图：
 
@@ -120,7 +120,7 @@
    ```
    下图是第二次MapReduce得到的结果：
    
-   ![中间文件二](http://7xszpw.com1.z0.glb.clouddn.com/2016-05-30 01-38-42屏幕截图.png)
+   ![中间文件二](http://7xszpw.com1.z0.glb.clouddn.com/2016-05-30%2001-38-42.png)
 
 ### 3. 计数   
    
@@ -219,7 +219,7 @@ _//由顶点1的Map得到_
 
    最终得到的三角形个数数据如下：
    
-   ![最终结果](http://7xszpw.com1.z0.glb.clouddn.com/2016-05-30 01-36-57屏幕截图.png)
+   ![最终结果](http://7xszpw.com1.z0.glb.clouddn.com/2016-05-30%2001-36-57.png)
 
 ### 问题与解决
 
