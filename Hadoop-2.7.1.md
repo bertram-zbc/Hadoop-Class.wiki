@@ -1,10 +1,10 @@
-##Hadoop-2.7.1安装配置
+## Hadoop-2.7.1安装配置
 
 因为服务器hadoop版本升级，之前配置的hadoop-0.20.205已无法运行，所以重新配置Hadoop-2.7.1版本。
 
 详细配置过程参考[官方文档](http://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-common/SingleCluster.html)。
 
-###下载hadoop-2.7.1
+### 下载hadoop-2.7.1
 
 1. 解压并打开`/etc/hadoop/hadoop-env.sh`,添加
 
@@ -55,7 +55,7 @@
 
    `start-dfs.sh`
 
-   当出现下面6个进程，表示配置成功
+   当出现6个进程，表示配置成功
 
    >
 
