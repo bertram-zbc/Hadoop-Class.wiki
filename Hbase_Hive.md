@@ -1,8 +1,8 @@
-##Hbase&Hive配置
+## Hbase&Hive配置
 
-###1. Hbase配置
+### 1. Hbase配置
 
-###2. Hive配置
+### 2. Hive配置
 
 从Hive官网下载最新版本Hive2.0，因为Hadoop安装的是2.7的版本。注意版本支持的问题，具体参考下载页。
 
@@ -20,7 +20,7 @@
 
 `export PATH=$HIVE_HOME/bin:$PATH`
 
-####注意配置完成后不要直接运行Hive，否则会报错：
+#### 注意配置完成后不要直接运行Hive，否则会报错：
 
 `Logging initialized using configuration in jar:file:/home/hadoop/hive/apache-hive-2.0.0-bin/lib/hive-common-2.0.0.jar!/hive-log4j2.properties
 Exception in thread "main" java.lang.RuntimeException: Hive metastore database is not initialized. Please use schematool (e.g. ./schematool -initSchema -dbType ...) to create the schema. If needed, don't forget to include the option to auto-create the underlying database in your JDBC connection string (e.g. ?createDatabaseIfNotExist=true for mysql)`
@@ -41,7 +41,7 @@ Exception in thread "main" java.lang.RuntimeException: Hive metastore database i
 
 `$ hive`
 
-###3. HBase Shell使用
+### 3. HBase Shell使用
 
 启动hadoop和hbase
 
@@ -168,10 +168,10 @@ public class HbaseTest {
     }
 
 
-###4. HBase编程实例：文本倒排索引的HBase储存
+### 4. HBase编程实例：文本倒排索引的HBase储存
 
 
-###5. Hive使用
+### 5. Hive使用
 
 实现`ExportHBase`，将上述在habse中的表‘Wuxia’导出，具体可参考`HBase&Hive/export/ExportHBase.java`，具体就是扫描Hbase并写入文件。
 
